@@ -1,16 +1,20 @@
 import os
 import pytest
+from pathlib import Path
 from samsung_securities_parser import SamsungPdfParser
 
-@pytest.mark.skipif(not os.path.exists("tests/samsung.pdf"), 
-                    reason="Samsung PDF file not found in tests directory")
+# Get directory of current file
+TEST_DIR = Path(__file__).parent
+PDF_PATH = TEST_DIR / "samsung.pdf"
+
+@pytest.mark.skipif(not PDF_PATH.exists(), 
+                    reason=f"Samsung PDF file not found at {PDF_PATH}")
 def test_samsung_pdf_parser():
     print("\nSTARTING TEST")
-    file_path = "tests/samsung.pdf"
     # Password might need to be configurable
     password = "931027" 
     
-    with open(file_path, "rb") as f:
+    with open(PDF_PATH, "rb") as f:
         file_bytes = f.read()
         
     parser = SamsungPdfParser()
